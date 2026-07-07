@@ -2,6 +2,21 @@
 
 SQL database for collecting factual app data from App Store, Google Play, availability checks, and ranking checks. Manual notes and AI assumptions are stored separately from facts so n8n workflows can reuse the data without mixing evidence and interpretation.
 
+## Source of truth
+
+The source of truth for database structure is now `supabase/migrations`.
+
+- `supabase/migrations/20260707163000_initial_schema.sql`: initial schema.
+- `supabase/migrations/20260707164000_seed_data.sql`: seed data.
+
+`db/init` is kept as legacy local Docker bootstrap support because `docker-compose.yml` still mounts it into PostgreSQL on first local startup. Do not edit `db/init` directly for production schema changes; create a new Supabase migration instead.
+
+## Supabase workflow
+
+Use Supabase migrations for shared environments. When Supabase GitHub Integration is connected, migrations committed to the `main` branch are applied by Supabase in timestamp order.
+
+Use the Supabase SQL Editor only for tests, experiments, or one-off inspection. Any schema change that should survive must be committed as a migration under `supabase/migrations`.
+
 ## Start locally
 
 1. Copy the environment file:

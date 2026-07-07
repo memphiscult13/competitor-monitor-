@@ -2,6 +2,17 @@
 
 Use the PostgreSQL node in n8n.
 
+## Schema source
+
+The database schema source of truth is `supabase/migrations`.
+
+- `supabase/migrations/20260707163000_initial_schema.sql` creates the schema.
+- `supabase/migrations/20260707164000_seed_data.sql` inserts seed data.
+
+`db/init` is legacy local Docker bootstrap support. It remains in the repo because local Docker PostgreSQL uses it on first startup, but production changes should be made through new Supabase migrations.
+
+When Supabase GitHub Integration is connected, Supabase applies migrations from the `main` branch in timestamp order. Use the Supabase SQL Editor only for tests or one-off inspection; do not treat SQL Editor changes as durable project history.
+
 Connection values for the local Docker database:
 
 - Host: `localhost`
