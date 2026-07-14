@@ -93,6 +93,10 @@ Do not put inferred fields such as `funnel`, `mask_type`, `ban_reason`, `risk_sc
 
 See [docs/n8n.md](docs/n8n.md) for ready-to-use SQL snippets.
 
+## Research factors
+
+Use [Research Factors v1](docs/research-factors-v1.md) as the annotation dictionary. Keep factor labels standardized before adding automation or analysis.
+
 ## Main views
 
 - `app_overview`: current app card with latest factual snapshot fields.
